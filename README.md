@@ -51,20 +51,20 @@ pip install -r requirements.txt
 3. Start the Flask app:
 
 ```bash
-python app.py
+flask --app app run --port 8000
 ```
 
 4. Open the browser at:
 
 ```text
-http://127.0.0.1:5000/
+http://127.0.0.1:8000/
 ```
 
 ## Important notes
 
-- `app.py` currently starts Flask on port `80`, which often requires admin privileges. For local development, port `5000` is recommended.
+- Running `python app.py` directly starts Flask on port `80` and listens on all network interfaces. The command above avoids both and is better for local development.
 - `run_original.py` uses `turtle`, so it needs a GUI environment.
-- `zurich.py` contains an embedded OpenWeatherMap API key. That should be moved to an environment variable before publishing publicly.
+- `zurich.py` needs an [OpenWeatherMap](https://openweathermap.org/api) API key. Set it as the environment variable `OPENWEATHER_API_KEY` before starting the app.
 - `start_iss.command` was not included because it references `iss_server.py`, which is not present in the uploaded files.
 - `Homepage.html` appears to be an older standalone page and was placed in the archive area instead of the main app flow.
 
